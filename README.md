@@ -54,6 +54,39 @@ On Windows PowerShell, use `plugins\latex-preview\bin\latex-preview.ps1` with th
 
 `--shell-escape` (needed by `minted` and similar packages) is off by default, and the skill tells Claude to ask you before using it.
 
+## Using with other agents
+
+The plugin packaging is specific to Claude Code: the marketplace install, the `/latex-preview:latex` command, the skill loading automatically, and the `${CLAUDE_PLUGIN_*}` placeholders. The tool inside it is an ordinary CLI, so any coding agent can use it if it can **run shell commands** and **look at images**. Without image input, the agent still gets the build report but can't check the pages visually.
+
+1. Clone this repo somewhere permanent, for example `~/tools/latex-compiler`.
+2. Put this in the instruction file your agent reads: `AGENTS.md` for most tools, or your tool's own equivalent. Replace `<repo>` with the real path to the clone.
+
+```markdown
+## LaTeX documents
+
+After writing or editing any `.tex` file, compile it and check the rendered pages before saying it is done.
+
+Tool (Bash/zsh; on Windows PowerShell use `<repo>/plugins/latex-preview/bin/latex-preview.ps1`):
+
+    sh <repo>/plugins/latex-preview/bin/latex-preview <command> [options]
+
+- `compile <file.tex or folder>`: builds the PDF and prints a short report. Exit 0 = built, 1 = build failed, 2 = bad input, 3 = missing engine or dependencies.
+- `render <file.tex or .pdf>`: a contact sheet of all pages plus page 1 as PNGs. `--pages 3,5-7` renders those pages; `--pages 4 --region 0,0.5,1,1` zooms into part of a page (fractions x0,y0,x1,y1 from the top-left).
+- `doctor`: shows what is installed and what is missing.
+
+Workflow:
+1. Compile. Fix every error, missing package or file, undefined reference or citation, multiply defined label, overfull box over 10pt, and missing character, then compile again. Repeat until the status is `OK`.
+2. Run `render` and open every image path it prints: the contact sheet for overall layout, page 1, and each page named in an overfull warning (`~page N`). Zoom with `--region` only when something needs a closer look.
+3. Tell me what you checked and fixed, and anything you couldn't fix.
+
+Rules:
+- If compile exits 3 or render says dependencies are missing, run `doctor` and ask me before installing anything. Then run the command it suggests (`install-tectonic`, `setup`).
+- Never use `--shell-escape` without asking me first; it lets the document run arbitrary commands.
+- Only delete files inside `.latex-build/`.
+```
+
+Without `--data-dir`, the tool keeps Tectonic and its Python packages in a per-user cache folder: `%LOCALAPPDATA%\latex-preview` on Windows, `~/Library/Caches/latex-preview` on macOS, `~/.cache/latex-preview` on Linux. Set `LATEX_PREVIEW_DATA` to use a different folder.
+
 ## Development
 
 ```
