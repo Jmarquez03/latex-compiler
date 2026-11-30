@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       # uv provides any Python version, including ones the runner image dropped
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false  # no lock file to key a cache on; the job takes seconds
       - name: Parser and project tests (no TeX needed)
         run: uv run --no-project --python ${{ matrix.python }} --with pytest pytest -q tests/test_logparse.py tests/test_project.py
 
