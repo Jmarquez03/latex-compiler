@@ -185,9 +185,8 @@ def _resolve_pdf(target: Path, main_arg: Optional[str]) -> Path:
 def cmd_render(args, argv: List[str]) -> int:
     data = env.data_dir(args.data_dir)
     if not env.render_deps_available():
-        vpy = env.venv_python(data)
-        if env.venv_ready(data) and Path(sys.executable).resolve() != vpy.resolve():
-            r = subprocess.run([str(vpy), "-I", str(env.ENTRY)] + argv)
+        if env.venv_ready(data) and not env.running_in_venv(data):
+            r = subprocess.run([str(env.venv_python(data)), "-I", str(env.ENTRY)] + argv)
             return r.returncode
         print(
             "error: render needs pypdfium2 + Pillow, which are not installed.\n"

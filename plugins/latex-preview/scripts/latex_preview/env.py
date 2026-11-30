@@ -39,6 +39,18 @@ def venv_python(data: Path) -> Path:
     return v / "Scripts" / "python.exe" if sys.platform == "win32" else v / "bin" / "python"
 
 
+def running_in_venv(data: Path) -> bool:
+    """True if this process is the plugin venv's Python.
+
+    Compare sys.prefix, not interpreter paths: on macOS/Linux the venv's
+    bin/python is a symlink to the base interpreter, so resolved paths match.
+    """
+    try:
+        return Path(sys.prefix).resolve() == venv_dir(data).resolve()
+    except OSError:
+        return False
+
+
 def bin_dir(data: Path) -> Path:
     return data / "bin"
 

@@ -1,6 +1,6 @@
 {
   "name": "latex-preview",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lets Claude compile the LaTeX it writes, read a concise build report, and look at the rendered pages to make sure the document came out right.",
   "author": {
     "name": "Jmarquez03"
