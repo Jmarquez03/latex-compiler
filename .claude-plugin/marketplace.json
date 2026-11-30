@@ -1,0 +1,14 @@
+{
+  "name": "latex-compiler",
+  "description": "Tools that let Claude compile LaTeX and visually check the result.",
+  "owner": {
+    "name": "Jmarquez03"
+  },
+  "plugins": [
+    {
+      "name": "latex-preview",
+      "source": "./plugins/latex-preview",
+      "description": "Compile LaTeX, get a concise build report, and visually check rendered pages."
+    }
+  ]
+}

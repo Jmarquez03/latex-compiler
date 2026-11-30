@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath}
+\title{Clean Document}
+\author{latex-preview tests}
+\begin{document}
+\maketitle
+\section{Introduction}\label{sec:intro}
+This document should compile without errors. See Section~\ref{sec:math}.
+\section{Math}\label{sec:math}
+\begin{equation}
+  e^{i\pi} + 1 = 0
+\end{equation}
+\begin{table}[h]
+  \centering
+  \begin{tabular}{lrr}
+    Item & Qty & Price \\ \hline
+    Apples & 3 & 1.20 \\
+    Pears & 5 & 2.10 \\
+  \end{tabular}
+  \caption{A small table.}
+\end{table}
+\newpage
+Second page.
+\end{document}

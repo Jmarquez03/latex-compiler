@@ -1,0 +1,40 @@
+#!/bin/sh
+# latex-preview launcher: find a usable Python (3.9+, not an MSYS/MinGW build)
+# and run the plugin's CLI. Override with LATEX_PREVIEW_PYTHON=/path/to/python.
+set -u
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ENTRY="$HERE/../scripts/run.py"
+CHECK='import sys,sysconfig;sys.exit(0 if sys.version_info>=(3,9) and not sysconfig.get_platform().startswith(("mingw","msys")) else 1)'
+
+ok() { "$@" -c "$CHECK" >/dev/null 2>&1; }
+
+PY=""
+if [ -n "${LATEX_PREVIEW_PYTHON:-}" ] && ok "$LATEX_PREVIEW_PYTHON"; then
+  PY="$LATEX_PREVIEW_PYTHON"
+fi
+if [ -z "$PY" ] && command -v py >/dev/null 2>&1; then
+  for v in 3.14 3.13 3.12 3.11 3.10 3.9; do
+    if ok py "-$v"; then PY="py -$v"; break; fi
+  done
+fi
+if [ -z "$PY" ]; then
+  for c in python3 python; do
+    if command -v "$c" >/dev/null 2>&1 && ok "$c"; then PY="$c"; break; fi
+  done
+fi
+if [ -z "$PY" ] && command -v uv >/dev/null 2>&1; then
+  found=$(uv python find '>=3.9' 2>/dev/null) && [ -n "$found" ] && ok "$found" && PY="$found"
+fi
+if [ -z "$PY" ]; then
+  echo "error: latex-preview needs Python 3.9+ (python.org/Homebrew/distro build, not MSYS/MinGW)." >&2
+  if command -v uv >/dev/null 2>&1; then
+    echo "uv is installed; with the user's OK run: uv python install 3.12" >&2
+  fi
+  exit 3
+fi
+
+# shellcheck disable=SC2086  # PY may be "py -3.12"
+case "$PY" in
+  "py -"*) exec $PY -I "$ENTRY" "$@" ;;
+  *) exec "$PY" -I "$ENTRY" "$@" ;;
+esac

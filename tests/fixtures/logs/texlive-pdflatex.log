@@ -1,0 +1,85 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.5.1)  1 JUN 2023 12:00
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**thesis.tex
+(./thesis.tex
+LaTeX2e <2022-11-01> patch level 1
+L3 programming layer <2023-02-22> (/usr/local/texlive/2023/texmf-dist/tex/latex
+/base/report.cls
+Document Class: report 2022/07/02 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2023/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2022/07/02 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count185
+)
+(/usr/local/texlive/2023/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+)
+(./thesis.aux)
+(./chapters/intro.tex
+Chapter 1.
+
+LaTeX Warning: Reference `fig:pipeline' on page 1 undefined on input line 12.
+
+
+LaTeX Warning: Citation `smith2020' on page 1 undefined on input line 15.
+
+[1
+
+
+{/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+Overfull \hbox (23.45678pt too wide) in paragraph at lines 20--22
+[]\OT1/cmr/m/n/10 This is a very long line that does not fit into the text width
+ at all
+
+./chapters/intro.tex:31: Undefined control sequence.
+l.31 Some text with \badmacro
+                              {arg} here.
+The control sequence at the end of the top line
+of your error message was never \def'ed.
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--34
+
+ []
+
+)
+(./chapters/results.tex
+Chapter 2.
+Overfull \hbox (4.0pt too wide) in paragraph at lines 5--6
+[]\OT1/cmr/m/n/10 Slightly too wide.
+
+[2]
+Missing character: There is no ^^c3 in font cmr10!
+
+LaTeX Warning: Label `sec:dup' multiply defined.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 40.
+
+Overfull \hbox (15.0pt too wide) detected at line 44
+[]
+
+[3]
+./chapters/results.tex:50: LaTeX Error: File `missing-figure.png' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...
+
+l.50 \includegraphics{missing-figure.png}
+
+)
+[4] (./thesis.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: There were multiply-defined labels.
+
+ )
+Here is how much of TeX's memory you used:
+ 2000 strings out of 476000
+Output written on thesis.pdf (4 pages, 123456 bytes).

@@ -1,0 +1,24 @@
+{
+  "name": "latex-preview",
+  "version": "0.1.0",
+  "description": "Lets Claude compile the LaTeX it writes, read a concise build report, and look at the rendered pages to make sure the document came out right.",
+  "author": {
+    "name": "Jmarquez03"
+  },
+  "homepage": "https://github.com/Jmarquez03/latex-compiler",
+  "repository": "https://github.com/Jmarquez03/latex-compiler",
+  "license": "MIT",
+  "keywords": ["latex", "tex", "pdf", "tectonic", "latexmk", "preview"],
+  "network": {
+    "hosts": [
+      "api.github.com",
+      "github.com",
+      "release-assets.githubusercontent.com",
+      "objects.githubusercontent.com",
+      "relay.fullyjustified.net",
+      "data1.fullyjustified.net",
+      "pypi.org",
+      "files.pythonhosted.org"
+    ]
+  }
+}
